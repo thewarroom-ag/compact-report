@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-scale="working">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Starter Tier: Sunset Or Hold</title>
+<style>
+/* Filled by scripts/build.py inject. */
+/*FONTS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- WORKED EXAMPLE: decision memo, working scaffold.
+     Section run from references/document-types.md. Meridian is fictional.
+     Build with: python3 scripts/build.py inject <this file> out.html -->
+
+<header>
+  <div>
+    <h1>Starter Tier: Sunset Or Hold</h1>
+    <div class="sub">Meridian Analytics / pricing</div>
+  </div>
+  <div class="meta">v0.3<br>Q3<br>Exec + Finance</div>
+</header>
+
+<div class="summary">
+  <strong>Sunset Starter, and do it in one move rather than two.</strong> Starter was built to catch self-serve signups on the way to Team, and it has stopped doing that. It now absorbs most of our support load while contributing almost none of our revenue. The question is not whether to keep it. It is whether we can retire it without losing the accounts that use it as a second seat.
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="chead"><span class="label">Question</span><span class="num">01</span></div>
+    <h3>Do we retire Starter this quarter, or hold it another year?</h3>
+    <p class="lead">This section exists to state the decision precisely enough that a reader can disagree with it. The call sits with the CEO and needs to be made before the annual price sheet goes to print. After that date the answer is hold by default, because the sheet is what customers renew against.</p>
+    <div class="note">Owner: CEO. Deadline: price sheet lock, end of month. Silence defaults to hold.</div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Situation</span><span class="num">02</span></div>
+    <h3>Three things changed since Starter was designed.</h3>
+    <p class="lead">Starter made sense when self-serve was the only way in and support was two people answering email. Neither is true now, and the tier has not been revisited since it launched.</p>
+    <ul class="tight">
+      <li><strong>The funnel moved.</strong> Most new revenue now arrives through sales-assisted trials that skip Starter entirely.</li>
+      <li><strong>Support scaled with seats, not revenue.</strong> Starter seats generate tickets at roughly the same rate as Team seats.</li>
+      <li><strong>The upgrade path stalled.</strong> Starter accounts that convert now do so in their first month or not at all.</li>
+    </ul>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Constraints</span><span class="num">03</span></div>
+    <h3>Four limits bound any answer to this.</h3>
+    <p class="lead">These are not preferences. Each one removes options from the table, and a recommendation that violates any of them is not actionable regardless of its merits.</p>
+    <table>
+      <thead><tr><th>Constraint</th><th>Detail</th><th>Removes</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Annual contracts</td><td>Starter accounts on annual terms are paid through their renewal date.</td><td>Any immediate cutoff.</td></tr>
+        <tr><td class="k">Price sheet</td><td>Published once a year; mid-year changes require a customer notice cycle.</td><td>Quiet removal.</td></tr>
+        <tr><td class="k">Contractual floor</td><td>Two enterprise agreements name Starter as an included overflow tier.</td><td>Full deletion.</td></tr>
+        <tr><td class="k">Engineering</td><td>Tier logic is entitlement-driven; removing a tier is config, not a rebuild.</td><td>The cost objection.</td></tr>
+      </tbody>
+    </table>
+    <div class="note">The engineering constraint is the one that surprised people. Removing Starter is cheap to build. The cost is entirely in customer communication.</div>
+  </div>
+
+  <div class="card decision">
+    <div class="chead"><span class="label">Decision</span><span class="num">04</span></div>
+    <h3>Retire Starter, close it to new signups immediately, migrate existing accounts at renewal.</h3>
+    <p class="lead">The options below were the three that survived the constraints above. The recommendation is the second one. The first is what most people assume we should do, and it is worse than it looks.</p>
+    <div class="dec-call">
+      <div class="dl">Recommendation</div>
+      <p>Close Starter to new signups now, hold existing accounts until their renewal date, and migrate them to Team at an introductory rate rather than to nothing.</p>
+    </div>
+    <div class="dec-grid">
+      <section>
+        <h4>Options considered</h4>
+        <table>
+          <thead><tr><th>Option</th><th>Case for</th><th>Why not</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Hold</td><td>Zero disruption, zero communication cost, no churn risk this year.</td><td>Defers the same decision into a year where the support load is larger.</td></tr>
+            <tr><td class="k">Close and migrate</td><td>Stops the bleeding immediately; existing accounts get a real offer instead of a cancellation.</td><td>Requires a notice cycle and an introductory rate that costs margin for a year.</td></tr>
+            <tr><td class="k">Delete outright</td><td>Cleanest, fastest, no ongoing tier to maintain.</td><td>Breaks two enterprise agreements that name Starter. Not available.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h4>Reversibility</h4>
+        <p class="rev"><span class="rv cheap">Cheap to undo</span> for the first stage and no further. Closing signups is a config flag and can be reversed the same day with no customer notified. Once migration notices go out, the decision is public and reversing it costs more credibility than holding would have cost margin.</p>
+        <h4 style="margin-top:10px">What would change this</h4>
+        <ul class="tight">
+          <li>Starter self-serve conversion returning to its launch-year rate for two consecutive quarters.</li>
+          <li>A third enterprise agreement naming Starter, which would move it from a product tier to a contractual obligation.</li>
+          <li>Support ticket volume per Starter seat falling below Team, which would remove the load argument entirely.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Cost</span><span class="num">05</span></div>
+    <h3>The recommendation costs one year of margin on migrated accounts.</h3>
+    <p class="lead">These are the numbers that decide it. The introductory rate is the real cost; everything else is measured in staff weeks and is small enough to absorb.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="kl">Introductory rate</div><div class="kv">50%</div><div class="ku">of Team, year one</div></div>
+      <div class="kpi"><div class="kl">Notice cycle</div><div class="kv">90<span class="ku"> d</span></div><div class="ku">contractual minimum</div></div>
+      <div class="kpi"><div class="kl">Eng effort</div><div class="kv">1<span class="ku"> wk</span></div><div class="ku">entitlement config</div></div>
+      <div class="kpi"><div class="kl">Support load</div><div class="kv">31%</div><div class="ku">of tickets today</div></div>
+    </div>
+    <div class="note evidence">Evidence status: the support figure is from twelve months of ticket routing data and is solid. The conversion trend is from the same warehouse but excludes accounts that changed billing email, which we know undercounts upgrades by some amount we have not measured.</div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Risks</span><span class="num">06</span></div>
+    <h3>The dangerous case is the one where we are right.</h3>
+    <p class="lead">The failure most people worry about is churn from migrated accounts. The one that would actually hurt is succeeding at migration and discovering Starter was doing work we had not attributed to it.</p>
+    <table>
+      <thead><tr><th>If</th><th>Then</th></tr></thead>
+      <tbody>
+        <tr><td class="k">We are wrong</td><td>Migrated accounts churn at renewal and we lose a revenue line we were already discounting to nothing.</td></tr>
+        <tr><td class="k">We are right</td><td>Support load drops and we find Starter was the trial surface for a segment sales never touches.</td></tr>
+        <tr><td class="k">We are slow</td><td>The price sheet locks, hold becomes the default for a year, and the same memo returns larger.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Open</span><span class="num">07</span></div>
+    <h3>Two things this memo does not answer.</h3>
+    <p class="lead">Both need an owner before the call is made, and neither should hold the call up. Flagging them here so they are not discovered later as objections.</p>
+    <ul class="tight">
+      <li><strong>The overflow clause.</strong> Legal has not read the two enterprise agreements closely enough to say whether Team satisfies the Starter obligation.</li>
+      <li><strong>The introductory rate floor.</strong> Finance has not said whether a half-price year breaches any most-favoured-nation term.</li>
+    </ul>
+  </div>
+
+  <div class="card lock">
+    <div class="chead"><span class="label">Locked</span><span class="num">08</span></div>
+    <h3>Not reopened by this memo.</h3>
+    <p class="lead">These were decided elsewhere and are listed so nobody spends the meeting relitigating them.</p>
+    <ul class="tight">
+      <li>Team and Business tier pricing holds through the next price sheet. This memo does not touch it.</li>
+      <li>No account loses data on migration. Retention policy is unchanged regardless of tier.</li>
+      <li>The two enterprise agreements are honoured to their terms whatever the legal reading says about substitution.</li>
+    </ul>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Sequence</span><span class="num">09</span></div>
+    <h3>One move now, one at each renewal.</h3>
+    <p class="lead">The sequence matters more than the timing. Closing signups before the notice goes out means the population stops growing while we work through it.</p>
+    <div class="tl">
+      <div class="when">Week 0</div><div class="what">Entitlement flag closes Starter to new signups. Nothing customer-visible. Reversible same day.</div>
+      <div class="when">Week 2</div><div class="what">Legal returns on the overflow clause. Finance returns on the rate floor. Go or no-go on the public stage.</div>
+      <div class="when">Week 4</div><div class="what">Migration notice to existing Starter accounts. Point of no return.</div>
+      <div class="when">Ongoing</div><div class="what">Accounts migrate at their own renewal date. Last one clears twelve months later.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>Starter Tier: Sunset Or Hold / v0.3</span>
+  <span>Meridian Analytics</span>
+  <span>Working scaffold / Exec + Finance</span>
+</footer>
+
+</div>
+</body>
+</html>

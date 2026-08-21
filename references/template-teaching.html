@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-scale="teaching">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{DOC_TITLE}}</title>
+<style>
+/* Filled by scripts/build.py inject. Fonts from assets/fonts/fonts-base64.css, */
+/* stylesheet from assets/report.css. Never reference either by URL or path. */
+/*FONTS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!--
+  STANDALONE TEACHING SCAFFOLD
+
+  Use this skeleton when the reader meets the concept for the first time and has
+  only this document. It is the second of the two document scales: 10-14 sections,
+  up to 3-4 A4 pages in print. Density rules still apply per section. The extra
+  length buys exposition, a worked example, and a glossary. It never buys padding.
+
+  Four requirements this skeleton exists to enforce, all from rule 10:
+    - a prose lead on every section, before any data arrives
+    - one worked example, a complete pass through the model, section 06
+    - a declared seam wherever the document stops teaching and starts applying
+    - an evidence status note wherever a named source carries a load-bearing number
+  The glossary in the last section is mandatory, not optional.
+
+  Delete any section you genuinely do not need, then renumber the run so the
+  numbers stay sequential. `build.py check` will tell you if you missed one.
+-->
+
+<header>
+  <div>
+    <h1>{{DOC_TITLE}}</h1>
+    <div class="sub">{{ONE_LINE_SUBTITLE}}</div>
+  </div>
+  <div class="meta">v0.1<br>{{DATE}}<br>{{AUDIENCE}}</div>
+</header>
+
+<div class="summary">
+  <strong>{{ONE_STRONG_CLAIM}}.</strong> {{TWO_TO_FOUR_SENTENCES_OF_PREMISE}}. Say here which half of the document teaches and which half applies, and say plainly that no prior reading is needed.
+</div>
+
+<div class="grid">
+
+  <!-- 01. Why this document exists. Not what it contains. Why it was written. -->
+  <div class="card full">
+    <div class="chead"><span class="label">Premise</span><span class="num">01</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. Open with the problem the reader already has, not with the model. A reader who does not recognise the problem will not care about the solution.</p>
+  </div>
+
+  <!-- 02. State the model before you argue with it. Rule 10, first sentence. -->
+  <div class="card">
+    <div class="chead"><span class="label">The model</span><span class="num">02</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. State the model as its own proponents would state it. Steelman it here; the objections come later and land harder for it.</p>
+    <ul class="tight">
+      <li><strong>Claim.</strong> What the model asserts.</li>
+      <li><strong>Mechanism.</strong> How it says the thing works.</li>
+    </ul>
+  </div>
+
+  <!-- 03. Where it came from, and how solid it is. -->
+  <div class="card">
+    <div class="chead"><span class="label">Provenance</span><span class="num">03</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. Name people with first and last name on first mention so the reader can look them up.</p>
+    <table>
+      <thead><tr><th>Source</th><th>Year</th><th class="num-c">n</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Author name</td><td>Publication</td><td class="num-c">0</td></tr>
+      </tbody>
+    </table>
+    <div class="note evidence">Evidence status: one honest line on how strong this is and where it came from. A reader who checks a citation and finds it softer than presented distrusts the whole document.</div>
+  </div>
+
+  <!-- 04. The mechanism. A diagram belongs here if anywhere. -->
+  <div class="card full">
+    <div class="chead"><span class="label">Mechanism</span><span class="num">04</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. Use a diagram only when the concept is a cycle, curve, flow, or spatial relation that a table cannot carry. Colors come from var() tokens, never hex, so the figure follows the theme.</p>
+    <div class="fig">
+      <svg viewBox="0 0 520 110" xmlns="http://www.w3.org/2000/svg" font-family="Geist, sans-serif">
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>
+        <rect x="16" y="26" width="136" height="46" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="16" y="26" width="5" height="46" fill="var(--gold)"/>
+        <rect x="192" y="26" width="136" height="46" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="192" y="26" width="5" height="46" fill="var(--gold)"/>
+        <rect x="368" y="26" width="136" height="46" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="368" y="26" width="5" height="46" fill="var(--gold)"/>
+        <line x1="152" y1="49" x2="184" y2="49" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah2)"/>
+        <line x1="328" y1="49" x2="360" y2="49" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah2)"/>
+        <text x="34" y="53" font-size="12" font-weight="700" fill="var(--ink)">Stage one</text>
+        <text x="210" y="53" font-size="12" font-weight="700" fill="var(--ink)">Stage two</text>
+        <text x="386" y="53" font-size="12" font-weight="700" fill="var(--ink)">Stage three</text>
+        <text x="260" y="96" font-size="10" fill="var(--accent)" font-weight="600" text-anchor="middle">Exit and failure annotations go in accent red.</text>
+      </svg>
+      <div class="figcap">Fig. 1 / Caption in small caps. Numbered. States what the figure shows.</div>
+    </div>
+  </div>
+
+  <!-- 05. The stages in detail. Table or list, not prose. -->
+  <div class="card full">
+    <div class="chead"><span class="label">Stages</span><span class="num">05</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}.</p>
+    <table>
+      <thead><tr><th>Stage</th><th>What happens</th><th>What it looks like when it goes wrong</th></tr></thead>
+      <tbody>
+        <tr><td class="k">One</td><td>Substance.</td><td>The failure signature.</td></tr>
+        <tr><td class="k">Two</td><td>Substance.</td><td>The failure signature.</td></tr>
+        <tr><td class="k">Three</td><td>Substance.</td><td>The failure signature.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 06. MANDATORY. One complete pass, start to finish. Do not delete this. -->
+  <div class="card full">
+    <div class="chead"><span class="label">Worked example</span><span class="num">06</span></div>
+    <h3>One complete pass through the model.</h3>
+    <p class="lead">{{PROSE_LEAD}}. A reader who knows the stages but has never seen a full run does not know the model. Take one concrete case and walk every stage of it, including the stages where nothing interesting happened.</p>
+    <div class="tl">
+      <div class="when">Stage 1</div><div class="what">What was actually done, in this specific case, with the specific numbers.</div>
+      <div class="when">Stage 2</div><div class="what">What was actually done. Name the decision and who made it.</div>
+      <div class="when">Stage 3</div><div class="what">What came out, and whether it matched what the model predicted.</div>
+    </div>
+    <div class="note">Say what this example is not. One line. A worked example a reader over-generalises is worse than none.</div>
+  </div>
+
+  <!-- 07. Failure modes. Where the model breaks. -->
+  <div class="card">
+    <div class="chead"><span class="label">Failure modes</span><span class="num">07</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}.</p>
+    <ul class="tight">
+      <li><strong>Named failure.</strong> What triggers it and what it costs.</li>
+      <li><strong>Named failure.</strong> What triggers it and what it costs.</li>
+    </ul>
+  </div>
+
+  <!-- 08. Limits. What the model does not claim. -->
+  <div class="card">
+    <div class="chead"><span class="label">Limits</span><span class="num">08</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. Being explicit about what a model does not cover is what separates teaching from selling.</p>
+    <ul class="tight">
+      <li><strong>Out of scope.</strong> And why.</li>
+      <li><strong>Contested.</strong> Who disagrees, and on what grounds.</li>
+    </ul>
+  </div>
+
+  <!-- SEAM. Delete only if the document never stops being general. -->
+  <div class="seam">From here the document stops teaching and starts applying it to {{THE_SPECIFIC_CASE}}.</div>
+
+  <!-- 09. The application. -->
+  <div class="card full">
+    <div class="chead"><span class="label">Application</span><span class="num">09</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. Everything above this line was general. Everything below is about one specific situation, and the reader has just been told so.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="kl">Label</div><div class="kv">0</div><div class="ku">source</div></div>
+      <div class="kpi"><div class="kl">Label</div><div class="kv">0</div><div class="ku">unit</div></div>
+      <div class="kpi"><div class="kl">Label</div><div class="kv">0</div><div class="ku">baseline</div></div>
+      <div class="kpi"><div class="kl">Label</div><div class="kv">0</div><div class="ku">target</div></div>
+    </div>
+  </div>
+
+  <!-- 10. First moves. What the reader does on Monday. -->
+  <div class="card full">
+    <div class="chead"><span class="label">First moves</span><span class="num">10</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. A teaching document that does not end in an action is an essay.</p>
+    <div class="tl">
+      <div class="when">Week 1</div><div class="what">The first concrete move, and who owns it.</div>
+      <div class="when">Week 2</div><div class="what">The second.</div>
+    </div>
+  </div>
+
+  <!-- 11. Optional. Delete if nothing is genuinely locked. -->
+  <div class="card lock">
+    <div class="chead"><span class="label">Locked</span><span class="num">11</span></div>
+    <h3>Do not break these.</h3>
+    <p class="lead">Items that are decided, off-limits, or protected. Skip this block entirely if nothing is genuinely locked.</p>
+    <ul class="tight">
+      <li>Locked item, with the reason it is locked.</li>
+      <li>Locked item. If a term here needs the glossary, point to it (see Terms).</li>
+    </ul>
+  </div>
+
+  <!-- 12. MANDATORY on this scale. Last section. Every piece of jargon used above. -->
+  <div class="card full">
+    <div class="chead"><span class="label">Terms</span><span class="num">12</span></div>
+    <h3>Words used in this document.</h3>
+    <p class="lead">Every piece of jargon above is defined here, including anything used inside the lock block. If a term needs no definition, it should not have been jargon.</p>
+    <dl class="def">
+      <dd><dt>Term.</dt> Plain definition in one or two sentences.</dd>
+      <dd><dt>Term.</dt> Plain definition. If a term needs no definition, it should not have been jargon.</dd>
+    </dl>
+  </div>
+
+</div>
+
+<footer>
+  <span>{{DOC_TITLE}} / v0.1</span>
+  <span>{{AUTHOR}}</span>
+  <span>Teaching scaffold / {{AUDIENCE}}</span>
+</footer>
+
+</div>
+</body>
+</html>

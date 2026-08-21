@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-scale="teaching">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Cost Of Delay</title>
+<style>
+/* Filled by scripts/build.py inject. */
+/*FONTS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- WORKED EXAMPLE: standalone teaching scaffold.
+     Section run from references/document-types.md. Demonstrates rule 10 in full:
+     prose lead on every section, one worked example, a declared seam, evidence
+     status notes, and a mandatory glossary. Meridian is fictional. -->
+
+<header>
+  <div>
+    <h1>Cost Of Delay</h1>
+    <div class="sub">A prioritisation model, and how we intend to use it</div>
+  </div>
+  <div class="meta">v0.1<br>Q3<br>Product + Eng</div>
+</header>
+
+<div class="summary">
+  <strong>Most prioritisation arguments are really arguments about time, conducted without mentioning it.</strong> Cost of Delay is a way of putting the time back in. The first eight sections teach the model from scratch and assume no prior reading. The last three apply it to how Meridian picks work. If you only want the application, the seam is marked.
+</div>
+
+<div class="grid">
+
+  <div class="card full">
+    <div class="chead"><span class="label">Premise</span><span class="num">01</span></div>
+    <h3>You already have this problem. It just does not have a name yet.</h3>
+    <p class="lead">Two pieces of work are on the table and there is capacity for one. Everyone in the room agrees both are valuable. The argument that follows is usually conducted in the language of value, effort, and strategic fit, and it usually ends with whoever argued hardest. What nobody says out loud is the thing that actually separates the two options: what it costs to do the other one second. That quantity has a name and can be estimated, and once it is on the table the argument gets much shorter.</p>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">The model</span><span class="num">02</span></div>
+    <h3>Value is not a property of a feature. It is a property of a feature and a date.</h3>
+    <p class="lead">Stated the way its proponents state it, before any objection. The central move is to stop asking what something is worth and start asking what it is worth per unit of time, which turns a ranking problem into an arithmetic one.</p>
+    <ul class="tight">
+      <li><strong>Claim.</strong> Every piece of work has a cost that accrues for as long as it is not delivered.</li>
+      <li><strong>Mechanism.</strong> Estimate that cost per week, divide by how long the work takes, and do the highest number first.</li>
+      <li><strong>Consequence.</strong> A cheap piece of work with a modest weekly cost can outrank an expensive one with a large total value.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Provenance</span><span class="num">03</span></div>
+    <h3>A practitioner framework from product development flow, not an empirical finding.</h3>
+    <p class="lead">Knowing where a model came from tells you what it is licensed to claim. This one comes from lean product development rather than from research, and it should be argued for on the grounds that its logic holds, not on the grounds that a study proved it.</p>
+    <table>
+      <thead><tr><th>Source</th><th>Kind</th><th>Year</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Donald Reinertsen</td><td>Practitioner book, <em>Principles of Product Development Flow</em></td><td>2009</td></tr>
+        <tr><td class="k">Joshua Arnold</td><td>Consulting practice, CD3 popularisation</td><td>2010s</td></tr>
+        <tr><td class="k">SAFe</td><td>Framework adoption, WSJF variant</td><td>2011</td></tr>
+      </tbody>
+    </table>
+    <div class="note evidence">Evidence status: this is a reasoning framework with a strong internal logic and a long practitioner track record. It is not backed by controlled studies, and published case results come from consultants reporting on their own engagements. Argue it on the logic. If someone asks for the evidence base, say this rather than implying more.</div>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Mechanism</span><span class="num">04</span></div>
+    <h3>The cost is the area under the curve, and it is shaped differently for different work.</h3>
+    <p class="lead">This is the one idea a table cannot carry, because the point is a shape. Delay costs do not accrue at a constant rate for every kind of work. Recognising which shape you are looking at matters more than the precision of any single estimate.</p>
+    <div class="fig">
+      <svg viewBox="0 0 520 164" xmlns="http://www.w3.org/2000/svg" font-family="Geist, sans-serif">
+        <!-- Panel 1: linear -->
+        <text x="26" y="22" font-size="12" font-weight="700" fill="var(--ink)">Linear</text>
+        <line x1="26" y1="34" x2="26" y2="112" stroke="var(--muted)" stroke-width="1.5"/>
+        <line x1="26" y1="112" x2="166" y2="112" stroke="var(--muted)" stroke-width="1.5"/>
+        <path d="M32,110 L158,46" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+        <text x="26" y="130" font-size="10" fill="var(--muted)">Steady bleed. Every week</text>
+        <text x="26" y="142" font-size="10" fill="var(--muted)">costs the same as the last.</text>
+
+        <!-- Panel 2: step -->
+        <text x="196" y="22" font-size="12" font-weight="700" fill="var(--ink)">Step</text>
+        <line x1="196" y1="34" x2="196" y2="112" stroke="var(--muted)" stroke-width="1.5"/>
+        <line x1="196" y1="112" x2="336" y2="112" stroke="var(--muted)" stroke-width="1.5"/>
+        <path d="M202,110 L276,110" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+        <path d="M276,52 L330,52" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+        <line x1="276" y1="110" x2="276" y2="52" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="196" y="130" font-size="10" fill="var(--accent)">A date exists, and usually</text>
+        <text x="196" y="142" font-size="10" fill="var(--accent)">nobody wrote it down.</text>
+
+        <!-- Panel 3: accelerating -->
+        <text x="366" y="22" font-size="12" font-weight="700" fill="var(--ink)">Accelerating</text>
+        <line x1="366" y1="34" x2="366" y2="112" stroke="var(--muted)" stroke-width="1.5"/>
+        <line x1="366" y1="112" x2="506" y2="112" stroke="var(--muted)" stroke-width="1.5"/>
+        <path d="M372,110 C428,108 462,94 500,40" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+        <text x="366" y="130" font-size="10" fill="var(--muted)">Compounding. It gets worse</text>
+        <text x="366" y="142" font-size="10" fill="var(--muted)">the longer you wait.</text>
+
+        <text x="26" y="160" font-size="10" fill="var(--faint)">Vertical axis is cost in every panel. Horizontal axis is time delayed.</text>
+      </svg>
+      <div class="figcap">Fig. 1 / Three delay-cost shapes. The step curve is the one people miss, and the one with a hard date behind it.</div>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Stages</span><span class="num">05</span></div>
+    <h3>Four steps, and each has a characteristic way of going wrong.</h3>
+    <p class="lead">The method is short. Most of the difficulty is in step one, and most of the damage is done in step four, where a number that was always an estimate starts being treated as a measurement.</p>
+    <table>
+      <thead><tr><th>Step</th><th>What happens</th><th>Failure signature</th></tr></thead>
+      <tbody>
+        <tr><td class="k">One</td><td>Estimate the cost per week of not having the thing.</td><td>Reaching for revenue when the real cost is risk or morale.</td></tr>
+        <tr><td class="k">Two</td><td>Identify the shape: linear, step, or accelerating.</td><td>Defaulting everything to linear because it is easiest.</td></tr>
+        <tr><td class="k">Three</td><td>Divide weekly cost by expected duration.</td><td>Duration estimated by the person who wants the work done.</td></tr>
+        <tr><td class="k">Four</td><td>Rank by the quotient and take the top item.</td><td>Treating the ranking as a decision rather than as an input to one.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Worked example</span><span class="num">06</span></div>
+    <h3>One complete pass, including the step where nothing interesting happened.</h3>
+    <p class="lead">Two items competed for one team's next cycle at Meridian. The intuitive answer was the migration, because it was strategic and had been deferred twice. Walking the model changed the order, and the reason it changed is worth more than the answer.</p>
+    <table>
+      <thead><tr><th>Step</th><th>SSO for enterprise</th><th>Warehouse migration</th></tr></thead>
+      <tbody>
+        <tr><td class="k">1. Weekly cost</td><td>Two deals stalled, both naming SSO as the blocker.</td><td>Rising query costs, no deal blocked.</td></tr>
+        <tr><td class="k">2. Shape</td><td>Step. Both deals have a procurement deadline.</td><td>Accelerating, but slowly.</td></tr>
+        <tr><td class="k">3. Duration</td><td>Three weeks, estimated by the team not the requester.</td><td>Nine weeks.</td></tr>
+        <tr><td class="k">4. Quotient</td><td class="delta-up">Higher</td><td class="delta-down">Lower</td></tr>
+      </tbody>
+    </table>
+    <div class="tl">
+      <div class="when">What we did</div><div class="what">Ran SSO first. It shipped inside the cycle and both deals closed in the following quarter.</div>
+      <div class="when">Step two</div><div class="what">Nothing interesting happened. Both shapes were obvious within a minute and nobody argued. Most passes are like this, which is the point: the model is cheap to run.</div>
+      <div class="when">What it cost</div><div class="what">The migration waited a full cycle and query costs kept rising in the meantime. That was the price, and naming it in advance is what made the decision defensible afterwards.</div>
+    </div>
+    <div class="note">What this example is not: it is not evidence the model works. One pass that matched intuition after the fact proves nothing. It is here to show the shape of a complete run, including its dull parts.</div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Failure modes</span><span class="num">07</span></div>
+    <h3>Every failure of this model is a failure of the first estimate.</h3>
+    <p class="lead">The arithmetic is trivial and never goes wrong. What goes wrong is what gets fed into it, and the most common corruption is political rather than analytical.</p>
+    <ul class="tight">
+      <li><strong>Estimate inflation.</strong> Once people learn the ranking is arithmetic, weekly costs start growing. The fix is estimating in a room, not in a form.</li>
+      <li><strong>False precision.</strong> A quotient carried to two decimals invites a debate the input quality cannot support.</li>
+      <li><strong>Unpriceable work.</strong> Some work has real delay costs that resist estimation. Excluding it from the ranking quietly deprioritises it forever.</li>
+      <li><strong>Duration optimism.</strong> The denominator is an estimate too, and it is systematically too low.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Limits</span><span class="num">08</span></div>
+    <h3>What the model does not claim, and who argues with it.</h3>
+    <p class="lead">Being explicit about the boundary is what separates teaching a model from selling one. This one is narrower than its enthusiasts suggest.</p>
+    <ul class="tight">
+      <li><strong>Not a strategy.</strong> It orders a list someone else decided belongs on the list. It has nothing to say about what should be on it.</li>
+      <li><strong>Weak on dependencies.</strong> Two items that must ship together rank separately and can be split by the ordering.</li>
+      <li><strong>Contested by discovery-led practice.</strong> The objection is that estimating the value of unvalidated work dresses a guess as arithmetic.</li>
+      <li><strong>Assumes fungible capacity.</strong> If only one person can do the top-ranked item, the ranking is advisory.</li>
+    </ul>
+  </div>
+
+  <div class="seam">From here the document stops teaching and starts applying it to how Meridian picks work.</div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Application</span><span class="num">09</span></div>
+    <h3>We are adopting the shape question and not the scoring ritual.</h3>
+    <p class="lead">Everything above this line was general. Everything below is about one company, and the reader has just been told so. We are taking the part of the model that is cheap and honest, and leaving the part that invites gaming.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="kl">Applied to</div><div class="kv">Cycle</div><div class="ku">planning only</div></div>
+      <div class="kpi"><div class="kl">Estimated</div><div class="kv">Live</div><div class="ku">in the room</div></div>
+      <div class="kpi"><div class="kl">Precision</div><div class="kv">Bands</div><div class="ku">not decimals</div></div>
+      <div class="kpi"><div class="kl">Overrides</div><div class="kv">Logged</div><div class="ku">with a reason</div></div>
+    </div>
+    <div class="note">The override rule matters most. The ranking is an input, and anyone may overrule it, but the reason goes in the notes. That is what stops the model becoming either a tyrant or a decoration.</div>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">First moves</span><span class="num">10</span></div>
+    <h3>Two cycles of running it alongside the current process, then decide.</h3>
+    <p class="lead">Adopting a prioritisation model by decree is how they die. Running it in parallel costs an hour per cycle and produces the only evidence that will actually convince anyone here.</p>
+    <div class="tl">
+      <div class="when">Cycle 1</div><div class="what">Rank the candidate list both ways. Do not change the plan. Note where the orders differ and why.</div>
+      <div class="when">Cycle 2</div><div class="what">Same again. By now the disagreements are the interesting output, not the rankings.</div>
+      <div class="when">After</div><div class="what">Product leads decide: adopt, adapt, or drop. A default of drop if nobody makes the case.</div>
+    </div>
+  </div>
+
+  <div class="card lock">
+    <div class="chead"><span class="label">Locked</span><span class="num">11</span></div>
+    <h3>Not up for discussion in the trial.</h3>
+    <p class="lead">Two guardrails, set so the trial cannot quietly become an adoption.</p>
+    <ul class="tight">
+      <li>The trial does not change any commitment already made to a customer, whatever the ranking says.</li>
+      <li>No individual's work is ranked. The unit is a piece of work, never a person.</li>
+    </ul>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Terms</span><span class="num">12</span></div>
+    <h3>Words used in this document.</h3>
+    <p class="lead">Every piece of jargon above is defined here, including anything used inside the lock block. If a term needs no definition, it should not have been jargon.</p>
+    <dl class="def">
+      <dd><dt>Cost of Delay.</dt> The cost that accrues for as long as a piece of work is not delivered, expressed per unit of time rather than as a total.</dd>
+      <dd><dt>CD3.</dt> Cost of Delay Divided by Duration. The quotient used to rank work, and the reason a cheap item can outrank an expensive one.</dd>
+      <dd><dt>WSJF.</dt> Weighted Shortest Job First. A variant of the same idea that scores components on a relative scale instead of estimating money directly.</dd>
+      <dd><dt>Step curve.</dt> A delay-cost shape where the cost is near zero until a specific date and then jumps. Usually means a deadline exists that nobody has written down.</dd>
+      <dd><dt>Duration.</dt> Expected elapsed time from starting the work to it being delivered, not the effort it contains.</dd>
+      <dd><dt>Cycle.</dt> Meridian's planning window. Used here as the unit the trial runs in.</dd>
+    </dl>
+  </div>
+
+</div>
+
+<footer>
+  <span>Cost Of Delay / v0.1</span>
+  <span>Meridian Analytics</span>
+  <span>Teaching scaffold / Product + Eng</span>
+</footer>
+
+</div>
+</body>
+</html>

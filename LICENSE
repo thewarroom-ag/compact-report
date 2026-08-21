@@ -1,0 +1,102 @@
+Compact Report
+Source-Available License, Attribution Required
+
+Copyright (c) 2026 The War Room. All rights reserved.
+Authored by Shadow, CEO, The War Room.
+
+---
+
+BUNDLED TYPEFACE
+
+The font files under assets/fonts/ are Geist, copyright (c) 2023 Vercel, in
+collaboration with basement.studio, licensed under the SIL Open Font License,
+Version 1.1. The full OFL text ships alongside them at assets/fonts/OFL.txt.
+
+The files are unmodified and carry their original name tables. The OFL declares
+no Reserved Font Name for Geist, and this package does not rename it.
+
+The copyright line above, and every permission granted below it, covers the
+stylesheet, templates, scripts, documentation, and examples in this repository.
+The typeface is governed by its own licence, which permits redistribution. You
+may redistribute this repository, and documents built with it, without seeking
+any further font permission. Keep OFL.txt with the font files if you redistribute
+them, which is what the OFL asks.
+
+---
+
+PLAIN SUMMARY
+
+Use it for anything, including paid client work. Change it to suit you. Do not
+repackage it and sell it as your own, and keep the credit line. That is the
+whole deal. The bundled font is open-licensed, so it travels with the rest of it
+without any extra permission on your part.
+
+The rest of this file says the same thing more carefully.
+
+
+YOU MAY
+
+- Use this material for any purpose, personal or commercial, at no cost.
+- Use it in work you are paid for, including client engagements, consulting,
+  and internal company work.
+- Modify it, extend it, and adapt it for your own use.
+- Keep and use anything it helps you produce. Output is yours. No claim is made
+  on any document you create with it.
+- Share a link to this repository with anyone.
+
+
+YOU MAY NOT
+
+- Sell, license, or otherwise charge for this material or a derivative of it,
+  whether alone or as a component of a paid product, course, template pack,
+  prompt library, or subscription.
+- Republish it, in whole or in substantial part, under a different name or
+  author.
+- Remove or obscure the attribution below.
+
+Using it to do paid work is fine. Selling the material itself is not. The line
+is whether the customer is paying for your work or for these files.
+
+
+ATTRIBUTION
+
+If you publish, distribute, or present a modified version, or if you build
+something on top of it that others can see, credit it as:
+
+    Based on Compact Report by The War Room
+    https://github.com/thewarroom-ag/compact-report
+
+You do not need to credit anything in private work, or in a document you deliver
+to a client.
+
+
+CONTRIBUTIONS
+
+Contributions are welcome by pull request. By submitting one you agree it may
+be included under this license.
+
+
+NO WARRANTY
+
+The material is provided "as is", without warranty of any kind, express or
+implied, including warranties of merchantability, fitness for a particular
+purpose, and non-infringement.
+
+
+LIABILITY
+
+To the maximum extent permitted by law, the copyright holder is not liable for
+any claim, damages, loss, or other liability arising from this material or its
+use, including any business decision made in reliance on a document it helped
+produce.
+
+
+TERMINATION
+
+Your rights under this license end automatically if you breach it. They are
+restored if you correct the breach.
+
+---
+
+This license is written in plain language for clarity. It has not been reviewed
+by counsel.

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-scale="working">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{DOC_TITLE}}</title>
+<style>
+/* Filled by scripts/build.py inject. Fonts from assets/fonts/fonts-base64.css, */
+/* stylesheet from assets/report.css. Never reference either by URL or path. */
+/*FONTS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>{{DOC_TITLE}}</h1>
+    <div class="sub">{{ONE_LINE_SUBTITLE}}</div>
+  </div>
+  <div class="meta">v0.1<br>{{DATE}}<br>{{AUDIENCE}}</div>
+</header>
+
+<div class="summary">
+  <strong>{{ONE_STRONG_CLAIM}}.</strong> {{TWO_TO_FOUR_SENTENCES_OF_PREMISE}}. For standalone teaching scaffolds: state which half teaches and which half applies, and say that no prior reading is needed.
+</div>
+
+<div class="grid">
+
+  <!-- PATTERN: half-width card with a table -->
+  <div class="card">
+    <div class="chead"><span class="label">{{SECTION_LABEL}}</span><span class="num">01</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{TWO_TO_FOUR_SENTENCE_PROSE_LEAD}}. Every section opens with one of these. It says why the section exists before the data arrives.</p>
+    <table>
+      <thead><tr><th>Col A</th><th>Col B</th><th class="num-c">Numbers</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Row key</td><td>Detail</td><td class="num-c">1,240</td></tr>
+        <tr><td class="k">Old value</td><td><span class="strike">Struck</span> then new</td><td class="num-c"><span class="delta-up">+18%</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note">{{OPTIONAL_CAVEAT_OR_EVIDENCE_STATUS_NOTE}}.</div>
+  </div>
+
+  <!-- PATTERN: half-width card with a tight list -->
+  <div class="card">
+    <div class="chead"><span class="label">{{SECTION_LABEL}}</span><span class="num">02</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}.</p>
+    <ul class="tight">
+      <li><strong>Bold key.</strong> One or two sentences of substance.</li>
+      <li><strong>Bold key.</strong> One or two sentences of substance.</li>
+    </ul>
+  </div>
+
+  <!-- PATTERN: KPI tiles -->
+  <div class="card">
+    <div class="chead"><span class="label">{{SECTION_LABEL}}</span><span class="num">03</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. Say what the tiles are measuring and against what baseline, before the numbers arrive.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="kl">Label</div><div class="kv">15%</div><div class="ku">source</div></div>
+      <div class="kpi"><div class="kl">Label</div><div class="kv">1</div><div class="ku">unit</div></div>
+      <div class="kpi"><div class="kl">Label</div><div class="kv">6<span class="ku"> wk</span></div><div class="ku">minimum</div></div>
+      <div class="kpi"><div class="kl">Label</div><div class="kv">2<span class="ku"> wk</span></div><div class="ku">per pass</div></div>
+    </div>
+    <div class="note">Two to four tiles. Numbers live here or in tables, never in prose past two per paragraph.</div>
+  </div>
+
+  <!-- PATTERN: full-width card with an SVG concept diagram -->
+  <div class="card full">
+    <div class="chead"><span class="label">{{SECTION_LABEL}}</span><span class="num">04</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. Use a diagram only when the concept is a cycle, curve, flow, or spatial relation that a table cannot carry. Maximum two per document.</p>
+    <div class="fig">
+      <!-- Diagrams read from the tokens so they follow the theme. Never hardcode hex here. -->
+      <svg viewBox="0 0 520 120" xmlns="http://www.w3.org/2000/svg" font-family="Geist, sans-serif">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>
+        <rect x="20" y="30" width="140" height="50" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="20" y="30" width="5" height="50" fill="var(--gold)"/>
+        <rect x="360" y="30" width="140" height="50" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="360" y="30" width="5" height="50" fill="var(--gold)"/>
+        <line x1="160" y1="55" x2="352" y2="55" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ah)"/>
+        <text x="40" y="60" font-size="13" font-weight="700" fill="var(--ink)">Node A</text>
+        <text x="380" y="60" font-size="13" font-weight="700" fill="var(--ink)">Node B</text>
+        <text x="256" y="45" font-size="10" fill="var(--muted)" text-anchor="middle">relation label</text>
+        <text x="256" y="105" font-size="10" fill="var(--accent)" font-weight="600" text-anchor="middle">Warning or exit annotations go in accent red.</text>
+      </svg>
+      <div class="figcap">Fig. 1 / Caption in small caps. Numbered. States what the figure shows.</div>
+    </div>
+  </div>
+
+  <!-- PATTERN: the decision block. For decision memos. Maximum one per document. -->
+  <div class="card decision">
+    <div class="chead"><span class="label">Decision</span><span class="num">05</span></div>
+    <h3>{{THE_QUESTION_BEING_DECIDED}}?</h3>
+    <p class="lead">{{PROSE_LEAD}}. State the question as a question, then answer it in the call below. A memo that makes the reader infer the recommendation has failed.</p>
+    <div class="dec-call">
+      <div class="dl">Recommendation</div>
+      <p>{{THE_CALL_IN_ONE_SENTENCE}}.</p>
+    </div>
+    <div class="dec-grid">
+      <section>
+        <h4>Options considered</h4>
+        <table>
+          <thead><tr><th>Option</th><th>Case for</th><th>Why not</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Option A</td><td>The strongest argument for it.</td><td>What rules it out.</td></tr>
+            <tr><td class="k">Option B</td><td>The strongest argument for it.</td><td>What rules it out.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h4>Reversibility</h4>
+        <p class="rev"><span class="rv cheap">Cheap to undo</span> or <span class="rv costly">Costly to undo</span>. One or two sentences on what it would take to walk this back, and by when. Use <code>cheap</code> for a door that swings both ways and <code>costly</code> for one that does not.</p>
+        <h4 style="margin-top:10px">What would change this</h4>
+        <ul class="tight">
+          <li>A named signal that would flip the recommendation.</li>
+          <li>A second one. If nothing would change it, the decision was not a decision.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- PATTERN: the urgent block. The counterpart to the lock block below: gold is
+       settled, red is open and waiting on somebody. Use it for the one thing the
+       document exists to extract. Maximum one per document. -->
+  <div class="card urgent">
+    <div class="chead"><span class="label">Blocked</span><span class="num">06</span></div>
+    <h3>{{THE_ONE_THING_THIS_DOCUMENT_NEEDS}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. State what is stuck, what it is stuck on, and what happens if it stays stuck. An urgent block that describes a problem without naming the ask is a complaint.</p>
+    <ul class="tight">
+      <li><strong>The ask.</strong> The decision or action needed, stated so it can be answered yes or no.</li>
+      <li><strong>The options.</strong> What each way costs, in one line each.</li>
+    </ul>
+    <div class="ask">
+      <div><div class="al">Owner</div><div class="av">{{NAMED_PERSON}}</div></div>
+      <div><div class="al">Needed by</div><div class="av">{{DATE}}</div></div>
+      <div><div class="al">If it slips</div><div class="av">{{THE_CONSEQUENCE}}</div></div>
+    </div>
+  </div>
+
+  <!-- PATTERN: the lock block. Maximum one per document. Gold tint, never solid gold. -->
+  <div class="card lock">
+    <div class="chead"><span class="label">Locked</span><span class="num">07</span></div>
+    <h3>Do not break these.</h3>
+    <p class="lead">Items that are decided, off-limits, or protected. Skip this block entirely if nothing is genuinely locked.</p>
+    <ul class="tight">
+      <li>Locked item one, with the reason it is locked.</li>
+      <li>Locked item two. If a term here needs the glossary, point to it (see Terms).</li>
+    </ul>
+  </div>
+
+  <!-- PATTERN: timeline / schedule -->
+  <div class="card full">
+    <div class="chead"><span class="label">Schedule</span><span class="num">08</span></div>
+    <h3>{{ONE_LINE_CLAIM}}.</h3>
+    <p class="lead">{{PROSE_LEAD}}. Name what starts the clock and what the last window depends on.</p>
+    <div class="tl">
+      <div class="when">Q1</div><div class="what">What happens in this window.</div>
+      <div class="when">Q2</div><div class="what">What happens next.</div>
+    </div>
+  </div>
+
+  <!-- PATTERN: glossary. Mandatory for standalone teaching scaffolds. Last section. -->
+  <div class="card full">
+    <div class="chead"><span class="label">Terms</span><span class="num">09</span></div>
+    <h3>Words used in this document.</h3>
+    <p class="lead">Every piece of jargon above is defined here. If a term needs no definition, it should not have been jargon.</p>
+    <dl class="def">
+      <dd><dt>Term.</dt> Plain definition in one or two sentences.</dd>
+      <dd><dt>Term.</dt> Plain definition. If a term needs no definition, it should not have been jargon.</dd>
+    </dl>
+  </div>
+
+</div>
+
+<footer>
+  <span>{{DOC_TITLE}} / v0.1</span>
+  <span>{{AUTHOR}}</span>
+  <span>{{SCALE}} / {{AUDIENCE}}</span>
+</footer>
+
+</div>
+</body>
+</html>

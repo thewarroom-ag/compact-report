@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-scale="working">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Support And Success: One Team</title>
+<style>
+/* Filled by scripts/build.py inject. */
+/*FONTS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- WORKED EXAMPLE: restructure proposal, working scaffold.
+     Section run from references/document-types.md. Meridian is fictional.
+     Demonstrates: strike-through deltas, the "what this does not change" section,
+     and a concept diagram that earns its place. -->
+
+<header>
+  <div>
+    <h1>Support And Success: One Team</h1>
+    <div class="sub">Meridian Analytics / org proposal</div>
+  </div>
+  <div class="meta">v0.2<br>Q3<br>Leads + People</div>
+</header>
+
+<div class="summary">
+  <strong>The split between Support and Success is costing us the handoff, not saving us the specialisation.</strong> Both teams talk to the same accounts about the same problems, and the boundary between them is defined by ticket type rather than by customer. This proposal merges them into one team organised by account segment. It is a reporting change and a queue change. It is not a headcount change.
+</div>
+
+<div class="grid">
+
+  <div class="card full">
+    <div class="chead"><span class="label">Premise</span><span class="num">01</span></div>
+    <h3>We organised around the ticket. The customer does not experience tickets.</h3>
+    <p class="lead">Support and Success were separated when Support was reactive and Success was a quarterly business review function. That distinction described the work at the time. It no longer does: most Success time now goes on the same technical questions Support answers, and most Support escalations end in a conversation about whether the account is set up correctly, which is Success work. The boundary survives because nobody has moved it, not because it is doing anything.</p>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Today</span><span class="num">02</span></div>
+    <h3>Two teams, two queues, one account list.</h3>
+    <p class="lead">This is the current shape stated without editorial. Anyone who disagrees with the proposal should be able to accept this table.</p>
+    <table>
+      <thead><tr><th>Team</th><th>Reports to</th><th class="num-c">People</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Support</td><td>VP Engineering</td><td class="num-c">9</td></tr>
+        <tr><td class="k">Success</td><td>VP Revenue</td><td class="num-c">6</td></tr>
+        <tr><td class="k">Shared accounts</td><td>Both</td><td class="num-c">all</td></tr>
+      </tbody>
+    </table>
+    <div class="note">The split reporting line is the structural fact. Everything below follows from it.</div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Symptoms</span><span class="num">03</span></div>
+    <h3>The evidence points at the structure, not at the people.</h3>
+    <p class="lead">Each of these was raised independently by someone on one side of the boundary who assumed the other side was the problem. That pattern is itself the strongest signal.</p>
+    <ul class="tight">
+      <li><strong>Double-touch.</strong> Accounts routinely explain the same context twice, once per team.</li>
+      <li><strong>Escalation ping-pong.</strong> Tickets that are neither purely technical nor purely commercial cross the boundary more than once before resolving.</li>
+      <li><strong>Split ownership at renewal.</strong> Nobody can say who owns an at-risk account until someone decides which kind of risk it is.</li>
+      <li><strong>Duplicate tooling.</strong> Two systems of record for the same conversation, reconciled by hand.</li>
+    </ul>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Mechanism</span><span class="num">04</span></div>
+    <h3>The handoff is where the cost lives.</h3>
+    <p class="lead">A table can list the symptoms but not show why they cluster. The cost is not in either team's work. It is in the boundary crossing, which happens twice for any question that is partly technical and partly commercial, which is most of them.</p>
+    <div class="fig">
+      <svg viewBox="0 0 520 132" xmlns="http://www.w3.org/2000/svg" font-family="Geist, sans-serif">
+        <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>
+        <rect x="14" y="34" width="118" height="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="14" y="34" width="5" height="44" fill="var(--gold)"/>
+        <text x="30" y="61" font-size="12" font-weight="700" fill="var(--ink)">Account</text>
+        <rect x="200" y="14" width="118" height="40" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="200" y="14" width="5" height="40" fill="var(--gold)"/>
+        <text x="216" y="38" font-size="12" font-weight="700" fill="var(--ink)">Support</text>
+        <rect x="200" y="76" width="118" height="40" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="200" y="76" width="5" height="40" fill="var(--gold)"/>
+        <text x="216" y="100" font-size="12" font-weight="700" fill="var(--ink)">Success</text>
+        <rect x="386" y="34" width="118" height="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="386" y="34" width="5" height="44" fill="var(--gold)"/>
+        <text x="402" y="61" font-size="12" font-weight="700" fill="var(--ink)">Resolved</text>
+        <line x1="132" y1="50" x2="194" y2="36" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#arw)"/>
+        <line x1="132" y1="62" x2="194" y2="94" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#arw)"/>
+        <line x1="318" y1="36" x2="380" y2="50" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#arw)"/>
+        <line x1="318" y1="94" x2="380" y2="62" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#arw)"/>
+        <line x1="259" y1="54" x2="259" y2="72" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arw)"/>
+        <line x1="249" y1="72" x2="249" y2="56" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arw)"/>
+        <text x="292" y="68" font-size="11" fill="var(--accent)" font-weight="600">the crossing</text>
+        <text x="14" y="128" font-size="11" fill="var(--muted)">Red arrows are the boundary crossing. The proposal deletes the boundary, not either box.</text>
+      </svg>
+      <div class="figcap">Fig. 1 / Where a mixed question goes today, and where the cost accrues.</div>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Proposed</span><span class="num">05</span></div>
+    <h3>One team, one reporting line, queues organised by account segment.</h3>
+    <p class="lead">Old values are struck through beside the new ones so the change is legible at a glance. The segment names are existing sales segments, not new inventions.</p>
+    <table>
+      <thead><tr><th>Dimension</th><th>Change</th><th>New</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Team name</td><td><span class="strike">Support + Success</span></td><td>Customer Engineering</td></tr>
+        <tr><td class="k">Reports to</td><td><span class="strike">VP Eng + VP Revenue</span></td><td>One director, new role</td></tr>
+        <tr><td class="k">Queue split</td><td><span class="strike">By ticket type</span></td><td>By account segment</td></tr>
+        <tr><td class="k">Renewal owner</td><td><span class="strike">Contested</span></td><td>Segment lead, named</td></tr>
+        <tr><td class="k">Systems of record</td><td><span class="strike">Two</span></td><td>One</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Deltas</span><span class="num">06</span></div>
+    <h3>What moves, counted rather than described.</h3>
+    <p class="lead">The only number that changes in the headcount column is the new director role. Every other movement is a reporting line, not a person leaving or arriving.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="kl">Headcount</div><div class="kv">+1</div><div class="ku">director</div></div>
+      <div class="kpi"><div class="kl">Reporting changes</div><div class="kv">15</div><div class="ku">people</div></div>
+      <div class="kpi"><div class="kl">Queues</div><div class="kv">3</div><div class="ku">from two</div></div>
+      <div class="kpi"><div class="kl">Roles ended</div><div class="kv">0</div><div class="ku">none</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Affected</span><span class="num">07</span></div>
+    <h3>Named roles, not aggregated groups.</h3>
+    <p class="lead">Aggregating people into a count is how a restructure document loses the room. This lists what changes by role so anyone can find themselves in it.</p>
+    <table>
+      <thead><tr><th>Role</th><th>What changes</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Support engineers</td><td>New manager, new queue, same work.</td></tr>
+        <tr><td class="k">Success managers</td><td>New manager, new queue, gain technical escalation rights.</td></tr>
+        <tr><td class="k">Support lead</td><td>Becomes a segment lead. Same scope, narrower account list.</td></tr>
+        <tr><td class="k">Success lead</td><td>Becomes a segment lead. Same scope, narrower account list.</td></tr>
+        <tr><td class="k">VP Eng, VP Revenue</td><td>Both lose a direct report to the new director.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Unchanged</span><span class="num">08</span></div>
+    <h3>What this proposal does not touch.</h3>
+    <p class="lead">This is the section people read first, and the one most restructure documents omit. A document that only describes change reads as a threat, and readers stop evaluating it and start defending themselves.</p>
+    <ul class="tight">
+      <li><strong>No role ends.</strong> No redundancies, no role eliminations, no reapplication process.</li>
+      <li><strong>No compensation change.</strong> Bands, salaries, and commission structures are untouched by this proposal.</li>
+      <li><strong>No location change.</strong> Remote and hybrid arrangements carry over exactly as they are.</li>
+      <li><strong>No title downgrade.</strong> Both current leads keep lead-level scope under the new structure.</li>
+    </ul>
+  </div>
+
+  <div class="card lock">
+    <div class="chead"><span class="label">Locked</span><span class="num">09</span></div>
+    <h3>Decided elsewhere. Not reopened here.</h3>
+    <p class="lead">Listed so the discussion stays on the structure rather than drifting into settled questions.</p>
+    <ul class="tight">
+      <li>Response-time commitments to customers hold through the transition, unchanged.</li>
+      <li>The director role is filled internally or not at all this year.</li>
+      <li>Segment definitions come from Sales. This proposal adopts them rather than inventing new ones.</li>
+    </ul>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Sequence</span><span class="num">10</span></div>
+    <h3>Announce before you reorganise, with the point of no return marked.</h3>
+    <p class="lead">The phasing is deliberate. Everything before the queue merge is reversible without anyone outside the company noticing.</p>
+    <div class="tl">
+      <div class="when">Week 1</div><div class="what">Leads read this document and mark it up. Nothing announced.</div>
+      <div class="when">Week 2</div><div class="what">Director role posted internally. Still reversible.</div>
+      <div class="when">Week 4</div><div class="what">Team announcement, all fifteen people, one meeting, this document attached.</div>
+      <div class="when">Week 6</div><div class="what">Reporting lines move in the HR system. Point of no return.</div>
+      <div class="when">Week 8</div><div class="what">Queues merge and the second system of record goes read-only.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>Support And Success: One Team / v0.2</span>
+  <span>Meridian Analytics</span>
+  <span>Working scaffold / Leads + People</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,228 @@
+/* compact-report stylesheet. Single source of truth.
+   Both templates in references/ carry a STYLE placeholder that
+   `build.py inject` fills with this file. Edit here, never in a template. */
+/* Theme. Default (no data-theme attribute) is light, unchanged.
+   <html data-theme="dark">  forces dark.
+   <html data-theme="auto">  follows the reader's system setting.
+   Dark always prints as light; nobody prints a black page. */
+html{color-scheme:light;}
+html[data-theme="dark"]{color-scheme:dark;}
+html[data-theme="auto"]{color-scheme:light dark;}
+:root{
+  --paper:#FFFFFF; --surface:#FFFFFF; --well:#FAF7F0;
+  --ink:#000000; --body:#1A1A1A; --muted:#5A5A5A; --faint:#717171;
+  --rule:#D8D5CF; --hair:#EBE8E2; --lead:#2E2E2E;
+  --scale:1;                   /* reading-size multiplier, see design-tokens.md */
+  --accent:#8b1a1a;            /* deep red: section numbers, timeline labels, warnings */
+  --gold:#b88a3e;              /* warm gold: KPI rules, bullets, lock block */
+  --gold-deep:#6F5320;         /* darkened gold: small gold text that must stay legible */
+  --positive:#1B7F3B; --negative:#8b1a1a;
+  --f-body:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --f-mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+/* Dark tokens. Same roles, inverted ground. --gold-deep flips meaning: on white it
+   darkens gold for legibility, on black it lightens it. Verified against WCAG AA
+   for the smallest text in the document. */
+:root,
+html[data-theme="dark"],
+html[data-theme="auto"]{
+  --dark-paper:#100F0D; --dark-surface:#171512; --dark-well:#1E1B16;
+  --dark-ink:#F6F3EC; --dark-body:#E3DFD5; --dark-muted:#A29B8E; --dark-faint:#868379;
+  --dark-rule:#35312A; --dark-hair:#26231E; --dark-lead:#D6D1C6;
+  --dark-accent:#E0736A; --dark-gold:#C9A25C; --dark-gold-deep:#E8CC93;
+  --dark-positive:#5CBE7F;
+}
+html[data-theme="dark"]{
+  --paper:var(--dark-paper); --surface:var(--dark-surface); --well:var(--dark-well);
+  --ink:var(--dark-ink); --body:var(--dark-body); --muted:var(--dark-muted);
+  --faint:var(--dark-faint); --rule:var(--dark-rule); --hair:var(--dark-hair);
+  --lead:var(--dark-lead);
+  --accent:var(--dark-accent); --gold:var(--dark-gold); --gold-deep:var(--dark-gold-deep);
+  --positive:var(--dark-positive); --negative:var(--dark-accent);
+}
+@media (prefers-color-scheme:dark){
+  html[data-theme="auto"]{
+    --paper:var(--dark-paper); --surface:var(--dark-surface); --well:var(--dark-well);
+    --ink:var(--dark-ink); --body:var(--dark-body); --muted:var(--dark-muted);
+    --faint:var(--dark-faint); --rule:var(--dark-rule); --hair:var(--dark-hair);
+  --lead:var(--dark-lead);
+    --accent:var(--dark-accent); --gold:var(--dark-gold); --gold-deep:var(--dark-gold-deep);
+    --positive:var(--dark-positive); --negative:var(--dark-accent);
+  }
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--paper);color:var(--body);font-family:var(--f-body);
+  font-weight:400;font-size:calc(12.5px * var(--scale));line-height:1.45;padding:24px;
+  -webkit-font-smoothing:antialiased;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+.wrap{max-width:1180px;margin:0 auto;}
+
+header{display:flex;justify-content:space-between;align-items:flex-end;
+  border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:13px;}
+header h1{font-size:calc(22px * var(--scale));font-weight:700;color:var(--ink);letter-spacing:-0.015em;line-height:1.1;}
+header .sub{font-size:calc(9.5px * var(--scale));color:var(--muted);margin-top:4px;letter-spacing:.1em;text-transform:uppercase;}
+.meta{text-align:right;font-family:var(--f-mono);font-size:calc(9px * var(--scale));letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);line-height:1.85;}
+
+.summary{background:var(--well);border-left:3px solid var(--accent);
+  padding:11px 15px;margin-bottom:13px;font-size:calc(12.5px * var(--scale));color:var(--body);}
+.summary strong{font-weight:700;color:var(--ink);}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.card{border:1px solid var(--rule);background:var(--surface);padding:11px 13px;}
+.card.full{grid-column:1 / -1;}
+.chead{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding-bottom:5px;margin-bottom:8px;}
+.label{font-size:calc(9px * var(--scale));letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+.num{font-family:var(--f-mono);font-size:calc(9px * var(--scale));letter-spacing:.1em;color:var(--accent);font-weight:700;}
+.card h3{font-size:calc(12.5px * var(--scale));font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.35;}
+.lead{font-size:calc(11.5px * var(--scale));line-height:1.55;color:var(--lead);margin-bottom:9px;}
+
+table{width:100%;border-collapse:collapse;font-size:calc(11.5px * var(--scale));font-variant-numeric:tabular-nums;}
+th{text-align:left;font-size:calc(9px * var(--scale));letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);font-weight:600;border-bottom:1px solid var(--rule);padding:0 6px 5px 0;}
+td{padding:5px 6px 5px 0;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--body);}
+tr:last-child td{border-bottom:none;}
+td.num-c{text-align:right;font-weight:500;}
+td.k{font-weight:700;color:var(--ink);white-space:nowrap;}
+.strike{text-decoration:line-through;color:var(--muted);}
+.delta-up{color:var(--positive);font-weight:600;}
+.delta-down{color:var(--negative);font-weight:600;}
+
+ul.tight{list-style:none;font-size:calc(12px * var(--scale));}
+ul.tight li{padding:5px 0 5px 14px;position:relative;border-bottom:1px solid var(--hair);}
+ul.tight li:last-child{border-bottom:none;}
+ul.tight li:before{content:"";position:absolute;left:0;top:11px;width:6px;height:2px;background:var(--gold);}
+ul.tight strong{color:var(--ink);font-weight:700;}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:2px;}
+.kpi{border-left:3px solid var(--gold);padding:4px 0 4px 9px;}
+.kpi .kl{font-size:calc(8.5px * var(--scale));letter-spacing:.12em;text-transform:uppercase;color:var(--faint);}
+.kpi .kv{font-size:calc(20px * var(--scale));font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:var(--ink);}
+.kpi .ku{font-family:var(--f-mono);font-size:calc(8.5px * var(--scale));color:var(--faint);letter-spacing:.05em;}
+
+.note{font-size:calc(9.5px * var(--scale));color:var(--muted);margin-top:7px;line-height:1.5;}
+
+/* Seam. Rule 10 requires a document that shifts from general instruction to a
+   specific application to say so at the seam. This is that line. */
+.seam{grid-column:1 / -1;border-top:1.5px solid var(--ink);padding-top:7px;margin:3px 0 -3px;
+  font-size:calc(9px * var(--scale));letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;}
+
+/* Evidence status note. Rule 10: a named study carrying a load-bearing number
+   gets one honest line on how strong it is. Marked so it reads as a different
+   kind of note than a caveat. */
+.note.evidence{border-left:2px solid var(--gold);padding-left:8px;}
+
+.lock{background:color-mix(in srgb, var(--gold) 12%, var(--surface));color:var(--body);padding:12px 14px;
+  grid-column:1 / -1;border:1.5px solid var(--gold);}
+.lock .chead{border-bottom:1px solid color-mix(in srgb, var(--gold-deep) 45%, transparent);}
+.lock .label,.lock .num{color:var(--gold-deep);}
+.lock h3{color:var(--ink);}
+.lock ul.tight li{border-bottom:1px solid color-mix(in srgb, var(--gold-deep) 22%, transparent);}
+.lock ul.tight li:before{background:var(--gold-deep);}
+.lock .lead{color:var(--body);}
+
+/* Decision block. For decision memos, the four things a reader needs and a
+   generic card grid does not carry: the call, what was rejected, how costly it
+   is to undo, and what would flip it. One per document. */
+.decision{grid-column:1 / -1;}
+.dec-call{background:var(--well);border-left:3px solid var(--accent);padding:9px 13px;margin-bottom:10px;}
+.dec-call .dl{font-size:calc(9px * var(--scale));letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:3px;}
+.dec-call p{font-size:calc(13px * var(--scale));font-weight:700;color:var(--ink);line-height:1.35;}
+.dec-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 14px;}
+.dec-grid section{min-width:0;}
+.dec-grid h4{font-size:calc(9px * var(--scale));letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;border-bottom:1px solid var(--rule);
+  padding-bottom:4px;margin-bottom:6px;}
+.dec-grid table{font-size:calc(11px * var(--scale));}
+.rev{font-size:calc(11.5px * var(--scale));line-height:1.5;}
+.rev .rv{font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.08em;
+  font-size:calc(10px * var(--scale));}
+.rev .rv.cheap{color:var(--positive);}
+.rev .rv.costly{color:var(--accent);}
+
+/* Urgent block. The counterpart to .lock: gold means settled and protected, accent
+   red means open and waiting on someone. Use it for the thing the document exists
+   to extract, usually a decision. One per document, or nothing is urgent. The .ask
+   strip is not decoration; an urgent item without a named owner and a date is a
+   complaint, not a request. */
+.urgent{background:color-mix(in srgb, var(--accent) 9%, var(--surface));color:var(--body);
+  padding:12px 14px;grid-column:1 / -1;border:1.5px solid var(--accent);}
+.urgent .chead{border-bottom:1px solid color-mix(in srgb, var(--accent) 40%, transparent);}
+.urgent .label,.urgent .num{color:var(--accent);}
+.urgent h3{color:var(--ink);}
+.urgent .lead{color:var(--body);}
+.urgent ul.tight li{border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent);}
+.urgent ul.tight li:last-child{border-bottom:none;}
+.urgent ul.tight li:before{background:var(--accent);}
+.ask{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;padding-top:8px;
+  border-top:1px solid color-mix(in srgb, var(--accent) 35%, transparent);}
+.ask .al{font-size:calc(8.5px * var(--scale));letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;}
+.ask .av{font-size:calc(11.5px * var(--scale));font-weight:700;color:var(--ink);line-height:1.3;}
+
+.tl{display:grid;grid-template-columns:88px 1fr;gap:6px 12px;font-size:calc(11.5px * var(--scale));}
+.tl .when{font-size:calc(9px * var(--scale));letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;padding-top:3px;}
+.tl .what{border-left:1px solid var(--rule);padding:2px 0 7px 12px;color:var(--body);}
+
+.def{font-size:calc(11px * var(--scale));}
+.def dt{font-weight:700;color:var(--ink);float:left;margin-right:6px;}
+.def dd{border-bottom:1px solid var(--hair);padding:4px 0;overflow:hidden;}
+.def dd:last-child{border-bottom:none;}
+
+.fig{margin:10px 0 4px;}
+.fig svg{width:100%;height:auto;display:block;}
+/* Diagram colors come from the tokens via var(), never hex, so a figure follows
+   the theme. This is the default for any text that forgets. */
+.fig svg text{fill:var(--ink);}
+.figcap{font-size:calc(8.5px * var(--scale));letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:4px;}
+
+footer{margin-top:14px;padding-top:8px;border-top:1px solid var(--rule);
+  font-family:var(--f-mono);font-size:calc(9px * var(--scale));letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);display:flex;justify-content:space-between;}
+
+@media (max-width:768px){
+  body{padding:14px;}
+  .grid{grid-template-columns:1fr;}
+  .dec-grid{grid-template-columns:1fr;}
+  .ask{grid-template-columns:1fr;gap:6px;}
+  .kpis{grid-template-columns:1fr 1fr;}
+  header{flex-direction:column;align-items:flex-start;gap:6px;}
+  header h1{font-size:calc(20px * var(--scale));}
+  .meta{text-align:left;}
+  footer{flex-direction:column;gap:3px;}
+}
+@media (max-width:480px){
+  body{padding:11px;}
+  header h1{font-size:calc(18px * var(--scale));}
+  .tl{grid-template-columns:1fr;gap:2px;}
+  .tl .what{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:4px;margin-bottom:6px;}
+  table{font-size:calc(11px * var(--scale));}
+}
+@media print{
+  /* Force the light ground regardless of data-theme. */
+  html[data-theme]{
+    --paper:#FFFFFF; --surface:#FFFFFF; --well:#FAF7F0; --ink:#000000; --body:#1A1A1A;
+    --muted:#5A5A5A; --faint:#717171; --rule:#D8D5CF; --hair:#EBE8E2; --lead:#2E2E2E;
+    --accent:#8b1a1a; --gold:#b88a3e; --gold-deep:#6F5320; --positive:#1B7F3B;
+    --negative:#8b1a1a; color-scheme:light;
+  }
+  /* size:auto follows the paper chosen in the print dialog, so the same file
+     prints correctly on A4 and US Letter. To force one, replace with
+     size:A4 portrait; or size:Letter portrait; */
+  @page{size:auto;margin:11mm;}
+  body{padding:0;font-size:9.5pt;line-height:1.35;background:#fff;}
+  .wrap{max-width:none;}
+  .card,.lock,.summary,.fig{break-inside:avoid;page-break-inside:avoid;}
+  .grid{gap:8px;}
+  header h1{font-size:17pt;}
+  .kpi .kv{font-size:15pt;}
+  .note{font-size:7.5pt;}
+  table{font-size:8.5pt;}
+  ul.tight{font-size:9pt;}
+  .lead{font-size:8.5pt;}
+  .def{font-size:8pt;}
+}

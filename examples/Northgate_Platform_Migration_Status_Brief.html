@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-scale="working">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Platform Migration: Week 6</title>
+<style>
+/* Filled by scripts/build.py inject. Fonts from assets/fonts/fonts-base64.css, */
+/* stylesheet from assets/report.css. Never reference either by URL or path. */
+/*FONTS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- WORKED EXAMPLE: status brief, working scaffold.
+     Section run from references/document-types.md. Northgate is fictional.
+     Demonstrates the urgent block: section 05 is the point of the document and
+     everything else is context for it, which is why it is the only block on the
+     page carrying weight. Note there is no lock block here. Gold would be wrong;
+     nothing in this brief is settled, the whole thing is waiting on an answer. -->
+
+<header>
+  <div>
+    <h1>Platform Migration: Week 6</h1>
+    <div class="sub">Northgate Logistics / fortnightly brief</div>
+  </div>
+  <div class="meta">v0.6<br>Week 6<br>Steering group</div>
+</header>
+
+<div class="summary">
+  <strong>Amber, and the reason is a decision nobody has made rather than work nobody has done.</strong> The migration is running slightly ahead on engineering and is now waiting on a call about the legacy reporting cutover. Nothing is technically blocked. One thing is organisationally blocked, and it is in section 05.
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="chead"><span class="label">State</span><span class="num">01</span></div>
+    <h3>Amber. Engineering is fine, the decision queue is not.</h3>
+    <p class="lead">This brief covers the fortnight since week four. The colour is amber rather than green because the critical path has moved off the engineering team and onto the steering group, and it has been there for eight working days. Nothing about the build is at risk yet. The date is, if the decision slips another fortnight.</p>
+    <div class="note">Previous brief: green. The change is the reporting cutover decision, not a delivery miss.</div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Numbers</span><span class="num">02</span></div>
+    <h3>Throughput held; the queue in front of us did not.</h3>
+    <p class="lead">Four figures define the fortnight. The last one is the one to watch, because it is the only one moving in the wrong direction.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="kl">Services moved</div><div class="kv">14</div><div class="ku">of 19</div></div>
+      <div class="kpi"><div class="kl">Cutover rehearsals</div><div class="kv">3</div><div class="ku">all passed</div></div>
+      <div class="kpi"><div class="kl">Rollback time</div><div class="kv">22<span class="ku"> min</span></div><div class="ku">measured</div></div>
+      <div class="kpi"><div class="kl">Decisions waiting</div><div class="kv">8<span class="ku"> d</span></div><div class="ku">oldest open</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Shipped</span><span class="num">03</span></div>
+    <h3>Four things landed, one of them earlier than planned.</h3>
+    <p class="lead">Everything here is in production and has survived at least one full business day under real load.</p>
+    <ul class="tight">
+      <li><strong>Order service.</strong> Moved and stable. The largest single service in the programme.</li>
+      <li><strong>Rollback drill.</strong> Full rehearsal against production data, timed and documented.</li>
+      <li><strong>Read replicas.</strong> Brought forward from week eight because the window opened early.</li>
+      <li><strong>Audit logging.</strong> Parity with the legacy system confirmed by Compliance.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="label">Slipped</span><span class="num">04</span></div>
+    <h3>Two items moved, both for reasons outside the team.</h3>
+    <p class="lead">Neither slip affects the cutover date on its own. Together they remove the slack that was absorbing the decision delay.</p>
+    <table>
+      <thead><tr><th>Item</th><th>Was</th><th>Now</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Billing service</td><td><span class="strike">Week 6</span></td><td>Week 8, vendor API change</td></tr>
+        <tr><td class="k">Warehouse sync</td><td><span class="strike">Week 7</span></td><td>Week 9, waiting on 05</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Slack remaining before the cutover date: two weeks, down from four.</div>
+  </div>
+
+  <div class="card urgent">
+    <div class="chead"><span class="label">Blocked</span><span class="num">05</span></div>
+    <h3>One decision, owned by this group, eight days open.</h3>
+    <p class="lead">This is the point of the brief. Everything above is context for it. The team has done what it can without an answer and is now working on lower-value items to stay busy.</p>
+    <ul class="tight">
+      <li><strong>Legacy reporting cutover.</strong> Do the old reports run in parallel for a quarter, or are they retired at cutover? Parallel running costs a contractor month and delays warehouse sync to week nine. Retiring at cutover means Finance loses two custom reports with no replacement until Q4.</li>
+    </ul>
+    <div class="ask">
+      <div><div class="al">Owner</div><div class="av">Steering group, no individual named</div></div>
+      <div><div class="al">Needed by</div><div class="av">Friday, week 7</div></div>
+      <div><div class="al">If it slips</div><div class="av">Decision makes itself; parallel running stops being buildable</div></div>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="chead"><span class="label">Next</span><span class="num">06</span></div>
+    <h3>The fortnight ahead, on the assumption 05 is answered.</h3>
+    <p class="lead">If the decision lands by end of week seven this plan holds. If it does not, week nine onward moves and the cutover date is at risk for the first time.</p>
+    <div class="tl">
+      <div class="when">Week 7</div><div class="what">Remaining five services moved. Decision on 05 needed by Friday.</div>
+      <div class="when">Week 8</div><div class="what">Billing service lands. Full-programme rehearsal, production data, timed.</div>
+      <div class="when">Week 9</div><div class="what">Warehouse sync, contingent on 05. Freeze begins.</div>
+      <div class="when">Week 10</div><div class="what">Cutover window. Rollback plan rehearsed twice by this point.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>Platform Migration: Week 6 / v0.6</span>
+  <span>Northgate Logistics</span>
+  <span>Working scaffold / Steering group</span>
+</footer>
+
+</div>
+</body>
+</html>
