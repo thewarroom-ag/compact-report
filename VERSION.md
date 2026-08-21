@@ -1,6 +1,6 @@
 # Version
 
-**Current: 3.0.0**
+**Current: 3.1.0**
 
 Check `CHANGELOG.md` for what changed and why.
 

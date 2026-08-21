@@ -3,6 +3,27 @@
 Versions follow semver. Major bumps mean a document built against an older version
 may need edits to keep passing `build.py check`.
 
+## 3.1.0
+
+### Added
+
+- A Casework handoff block at the end of `SKILL.md`. If a `CASE.md` file sits in the
+  working directory or a parent, a finished render now appends a six-line note to it:
+  what the render settled, what it could not settle, which tool comes next and why,
+  where the built document is, and the fact that would overturn the answer. All six
+  lines are always written, with `none` where a line does not apply, because a missing
+  line reads as an oversight. Five skills covered one pipeline and none of them knew
+  the others existed, so work could not travel between them without a person retyping
+  the context into the next tool. The format belongs to Casework. With no `CASE.md`
+  present, a render behaves exactly as it did before.
+- `author` in the `SKILL.md` frontmatter.
+
+### Changed
+
+- The frontmatter `version` field tracks `VERSION.md` at 3.1.0. Nothing about the
+  format changed: same tokens, same rules, same sizes, and every document built under
+  3.0.0 still passes `build.py check`.
+
 ## 3.0.0
 
 Replaces the bundled typeface. Every document built with this version renders in a

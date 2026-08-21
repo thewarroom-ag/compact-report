@@ -1,6 +1,7 @@
 ---
 name: compact-report
-version: 3.0.0
+author: Shadow, CEO of The War Room
+version: 3.1.0
 description: |
   Render compact, dense single-page HTML strategic documents in a working-doc aesthetic:
   Geist embedded as base64, white paper with a cream summary well, ink palette with
@@ -199,3 +200,22 @@ Substitute the user's own org or project shorthand for the prefix. Version in th
 ## Versioning
 
 Header shows a version stamp: `v0.1`, `v0.2`, etc. Bump on substantive content changes. Keep the same filename so iterations replace cleanly. The footer can also note revision context, for example "pre-review", "post-board", or a named gate the document is heading into.
+
+## Casework handoff
+
+If a `CASE.md` file exists in the working directory or a parent, append a handoff note to it when you finish:
+
+```
+## Handoff: render, <YYYY-MM-DD>
+Answered: <the question this stage actually settled>
+Still open: <what it could not settle>
+Next: <tool>, because <reason>
+Artifact: <path, relative to the case folder>
+Would change this: <the fact that would overturn the answer>
+```
+
+All six lines are always present. Write `none` where one does not apply, because a missing line reads as an oversight and `none` reads as an answer. When the work is finished, write `Next: nothing, the work is finished`, which is the common case.
+
+The artifact from this skill is the built HTML document itself, so name the file you wrote and not the draft it came from.
+
+If there is no `CASE.md`, behave exactly as you do now. The format is defined by [Casework](https://github.com/thewarroom-ag/casework).
